@@ -1,0 +1,285 @@
+import React, { useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { FaGithub, FaExternalLinkAlt, FaEye, FaTimes } from 'react-icons/fa';
+import { projectsData } from '../../constants';
+import useScrollAnimation from '../../hooks/useScrollAnimation';
+import { useTheme } from '../../contexts/ThemeContext';
+import Icon from '../common/Icon';
+
+interface Project {
+  id: number;
+  title: string;
+  description: string;
+  longDescription: string;
+  image: string;
+  tags: string[];
+  category: string;
+  featured: boolean;
+  liveDemoLink: string;
+  sourceCodeLink: string;
+  highlights: string[];
+}
+
+const ProjectModal: React.FC<{ project: Project | null; onClose: () => void }> = ({ project, onClose }) => {
+  const { theme } = useTheme();
+  if (!project) return null;
+
+  return (
+    <AnimatePresence>
+      <motion.div
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        exit={{ opacity: 0 }}
+        className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm"
+        onClick={onClose}
+      >
+        <motion.div
+          initial={{ scale: 0.9, opacity: 0 }}
+          animate={{ scale: 1, opacity: 1 }}
+          exit={{ scale: 0.9, opacity: 0 }}
+          className={`${theme === 'dark' ? 'bg-dark-100' : 'bg-white'} rounded-2xl max-w-4xl w-full max-h-[90vh] overflow-y-auto shadow-2xl`}
+          onClick={(e) => e.stopPropagation()}
+        >
+          <div className="relative">
+            <button
+              onClick={onClose}
+              className={`absolute top-4 right-4 z-10 p-2 rounded-lg ${theme === 'dark' ? 'glass-effect text-white hover:bg-white/20' : 'bg-gray-100 text-gray-800 hover:bg-gray-200'}`}
+            >
+              <Icon icon={FaTimes} size={20} />
+            </button>
+            
+            <div className="aspect-video bg-gradient-to-br from-primary-500/20 to-secondary-500/20 rounded-t-2xl" />
+            
+            <div className="p-8">
+              <h3 className={`text-3xl font-display font-bold mb-4 ${theme === 'dark' ? 'text-white' : 'text-gray-900'}`}>{project.title}</h3>
+              <p className={`mb-6 ${theme === 'dark' ? 'text-gray-300' : 'text-gray-700'}`}>{project.longDescription}</p>
+              
+              <div className="mb-6">
+                <h4 className={`text-xl font-semibold mb-3 ${theme === 'dark' ? 'text-white' : 'text-gray-900'}`}>Key Features</h4>
+                <ul className="space-y-2">
+                  {project.highlights.map((highlight, index) => (
+                    <li key={index} className="flex items-start space-x-2">
+                      <span className="text-primary-400 mt-1">▸</span>
+                      <span className={`${theme === 'dark' ? 'text-gray-300' : 'text-gray-700'}`}>{highlight}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              
+              <div className="mb-6">
+                <h4 className={`text-xl font-semibold mb-3 ${theme === 'dark' ? 'text-white' : 'text-gray-900'}`}>Technologies Used</h4>
+                <div className="flex flex-wrap gap-2">
+                  {project.tags.map((tag, index) => (
+                    <span
+                      key={index}
+                      className={`px-3 py-1 rounded-full text-sm border ${theme === 'dark' ? 'bg-primary-500/20 text-primary-400 border-primary-500/30' : 'bg-primary-100 text-primary-700 border-primary-300'}`}
+                    >
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+              </div>
+              
+              <div className="flex gap-4">
+                <a
+                  href={project.liveDemoLink}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex-1 py-3 bg-gradient-to-r from-primary-500 to-secondary-500 text-white rounded-lg font-semibold text-center hover:shadow-lg transition-shadow"
+                >
+                  View Live Demo
+                </a>
+                <a
+                  href={project.sourceCodeLink}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={`flex-1 py-3 rounded-lg font-semibold text-center transition-colors ${theme === 'dark' ? 'glass-effect text-white hover:bg-white/10' : 'bg-gray-100 text-gray-800 hover:bg-gray-200'}`}
+                >
+                  View Source Code
+                </a>
+              </div>
+            </div>
+          </div>
+        </motion.div>
+      </motion.div>
+    </AnimatePresence>
+  );
+};
+
+const Projects: React.FC = () => {
+  const { ref, controls } = useScrollAnimation();
+  const { theme } = useTheme();
+  const [selectedProject, setSelectedProject] = useState<Project | null>(null);
+  const [filter, setFilter] = useState<string>('all');
+
+  const categories = ['all', ...Array.from(new Set(projectsData.projects.map(p => p.category)))];
+  
+  const filteredProjects = filter === 'all' 
+    ? projectsData.projects 
+    : projectsData.projects.filter(p => p.category === filter);
+
+  const containerVariants = {
+    hidden: { opacity: 0 },
+    visible: {
+      opacity: 1,
+      transition: {
+        staggerChildren: 0.1,
+      },
+    },
+  };
+
+  const itemVariants = {
+    hidden: { opacity: 0, y: 20 },
+    visible: {
+      opacity: 1,
+      y: 0,
+      transition: {
+        duration: 0.5,
+      },
+    },
+  };
+
+  return (
+    <>
+      <section id="projects" className="section-padding relative overflow-hidden">
+        <div className="container-custom">
+          <motion.div
+            ref={ref}
+            animate={controls}
+            initial="hidden"
+            variants={containerVariants}
+          >
+            {/* Section Header */}
+            <motion.div variants={itemVariants} className="text-center mb-12">
+              <h2 className="text-4xl sm:text-5xl font-display font-bold mb-4">
+                <span className={theme === 'dark' ? 'text-gradient' : 'text-gradient-light'}>{projectsData.title}</span>
+              </h2>
+              <p className={`text-lg mb-8 ${theme === 'dark' ? 'text-gray-400' : 'text-gray-700'}`}>{projectsData.subtitle}</p>
+              
+              {/* Filter Buttons */}
+              <div className="flex flex-wrap justify-center gap-3">
+                {categories.map((category) => (
+                  <motion.button
+                    key={category}
+                    onClick={() => setFilter(category)}
+                    className={`px-6 py-2 rounded-full font-medium transition-all ${
+                      filter === category
+                        ? 'bg-gradient-to-r from-primary-500 to-secondary-500 text-white'
+                        : theme === 'dark' ? 'glass-effect text-gray-300 hover:text-white' : 'bg-gray-100 text-gray-700 hover:bg-gray-200 hover:text-gray-900'
+                    }`}
+                    whileHover={{ scale: 1.05 }}
+                    whileTap={{ scale: 0.95 }}
+                  >
+                    {category.charAt(0).toUpperCase() + category.slice(1)}
+                  </motion.button>
+                ))}
+              </div>
+            </motion.div>
+
+            {/* Projects Grid - Masonry Style */}
+            <motion.div 
+              variants={containerVariants}
+              className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
+            >
+              {filteredProjects.map((project, index) => (
+                <motion.div
+                  key={project.id}
+                  variants={itemVariants}
+                  className={`group relative ${
+                    project.featured && index === 0 ? 'md:col-span-2 md:row-span-2' : ''
+                  }`}
+                  whileHover={{ y: -5 }}
+                >
+                  <div className={`${theme === 'dark' ? 'glass-effect' : 'bg-white shadow-lg border border-gray-200'} rounded-2xl overflow-hidden h-full`}>
+                    {/* Project Image */}
+                    <div className={`relative overflow-hidden ${
+                      project.featured && index === 0 ? 'aspect-video' : 'aspect-video md:aspect-square lg:aspect-video'
+                    }`}>
+                      <div className="absolute inset-0 bg-gradient-to-br from-primary-500/20 to-secondary-500/20" />
+                      <div className="absolute inset-0 bg-gradient-to-t from-dark-200/90 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                      
+                      {/* Hover Actions */}
+                      <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                        <div className="flex gap-4">
+                          <motion.button
+                            onClick={() => setSelectedProject(project)}
+                            className="p-3 glass-effect rounded-lg text-white hover:bg-white/20"
+                            whileHover={{ scale: 1.1 }}
+                            whileTap={{ scale: 0.95 }}
+                          >
+                            <Icon icon={FaEye} size={20} />
+                          </motion.button>
+                          <motion.a
+                            href={project.liveDemoLink}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="p-3 glass-effect rounded-lg text-white hover:bg-white/20"
+                            whileHover={{ scale: 1.1 }}
+                            whileTap={{ scale: 0.95 }}
+                          >
+                            <Icon icon={FaExternalLinkAlt} size={20} />
+                          </motion.a>
+                          <motion.a
+                            href={project.sourceCodeLink}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="p-3 glass-effect rounded-lg text-white hover:bg-white/20"
+                            whileHover={{ scale: 1.1 }}
+                            whileTap={{ scale: 0.95 }}
+                          >
+                            <Icon icon={FaGithub} size={20} />
+                          </motion.a>
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Project Info */}
+                    <div className="p-6">
+                      <div className="flex items-start justify-between mb-3">
+                        <h3 className={`text-xl font-display font-semibold transition-colors ${theme === 'dark' ? 'text-white group-hover:text-primary-400' : 'text-gray-900 group-hover:text-primary-600'}`}>
+                          {project.title}
+                        </h3>
+                        {project.featured && (
+                          <span className="px-2 py-1 bg-gradient-to-r from-primary-500 to-secondary-500 text-white text-xs rounded-full">
+                            Featured
+                          </span>
+                        )}
+                      </div>
+                      
+                      <p className={`text-sm mb-4 line-clamp-2 ${theme === 'dark' ? 'text-gray-400' : 'text-gray-600'}`}>
+                        {project.description}
+                      </p>
+                      
+                      <div className="flex flex-wrap gap-2">
+                        {project.tags.slice(0, 3).map((tag, tagIndex) => (
+                          <span
+                            key={tagIndex}
+                            className={`px-3 py-1 rounded-full text-xs border ${theme === 'dark' ? 'bg-primary-500/10 text-primary-400 border-primary-500/20' : 'bg-primary-50 text-primary-700 border-primary-200'}`}
+                          >
+                            {tag}
+                          </span>
+                        ))}
+                        {project.tags.length > 3 && (
+                          <span className="px-3 py-1 text-gray-500 text-xs">
+                            +{project.tags.length - 3} more
+                          </span>
+                        )}
+                      </div>
+                    </div>
+                  </div>
+                </motion.div>
+              ))}
+            </motion.div>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* Project Modal */}
+      {selectedProject && (
+        <ProjectModal project={selectedProject} onClose={() => setSelectedProject(null)} />
+      )}
+    </>
+  );
+};
+
+export default Projects;
