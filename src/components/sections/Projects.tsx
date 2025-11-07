@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { FaGithub, FaExternalLinkAlt, FaEye, FaTimes } from 'react-icons/fa';
-import { projectsData } from '../../constants';
+import { FaGithub, FaExternalLinkAlt, FaEye, FaTimes, FaArrowRight } from 'react-icons/fa';
+import { projectsData, helpHiveData } from '../../constants';
 import useScrollAnimation from '../../hooks/useScrollAnimation';
 import { useTheme } from '../../contexts/ThemeContext';
 import Icon from '../common/Icon';
@@ -201,34 +201,49 @@ const Projects: React.FC = () => {
                       {/* Hover Actions */}
                       <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
                         <div className="flex gap-4">
-                          <motion.button
-                            onClick={() => setSelectedProject(project)}
-                            className="p-3 glass-effect rounded-lg text-white hover:bg-white/20"
-                            whileHover={{ scale: 1.1 }}
-                            whileTap={{ scale: 0.95 }}
-                          >
-                            <Icon icon={FaEye} size={20} />
-                          </motion.button>
-                          <motion.a
-                            href={project.liveDemoLink}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="p-3 glass-effect rounded-lg text-white hover:bg-white/20"
-                            whileHover={{ scale: 1.1 }}
-                            whileTap={{ scale: 0.95 }}
-                          >
-                            <Icon icon={FaExternalLinkAlt} size={20} />
-                          </motion.a>
-                          <motion.a
-                            href={project.sourceCodeLink}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="p-3 glass-effect rounded-lg text-white hover:bg-white/20"
-                            whileHover={{ scale: 1.1 }}
-                            whileTap={{ scale: 0.95 }}
-                          >
-                            <Icon icon={FaGithub} size={20} />
-                          </motion.a>
+                          {/* Add special case for HelpHive project */}
+                          {project.id === 2 ? (
+                            <motion.a
+                              href="/projects/helphive"
+                              className="px-4 py-2 glass-effect rounded-lg text-white hover:bg-white/20 flex items-center gap-2"
+                              whileHover={{ scale: 1.1 }}
+                              whileTap={{ scale: 0.95 }}
+                            >
+                              <span className="text-sm font-medium">View Details</span>
+                              <Icon icon={FaArrowRight} size={16} />
+                            </motion.a>
+                          ) : (
+                            <>
+                              <motion.button
+                                onClick={() => setSelectedProject(project)}
+                                className="p-3 glass-effect rounded-lg text-white hover:bg-white/20"
+                                whileHover={{ scale: 1.1 }}
+                                whileTap={{ scale: 0.95 }}
+                              >
+                                <Icon icon={FaEye} size={20} />
+                              </motion.button>
+                              <motion.a
+                                href={project.liveDemoLink}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="p-3 glass-effect rounded-lg text-white hover:bg-white/20"
+                                whileHover={{ scale: 1.1 }}
+                                whileTap={{ scale: 0.95 }}
+                              >
+                                <Icon icon={FaExternalLinkAlt} size={20} />
+                              </motion.a>
+                              <motion.a
+                                href={project.sourceCodeLink}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="p-3 glass-effect rounded-lg text-white hover:bg-white/20"
+                                whileHover={{ scale: 1.1 }}
+                                whileTap={{ scale: 0.95 }}
+                              >
+                                <Icon icon={FaGithub} size={20} />
+                              </motion.a>
+                            </>
+                          )}
                         </div>
                       </div>
                     </div>
@@ -250,8 +265,8 @@ const Projects: React.FC = () => {
                         {project.description}
                       </p>
                       
-                      <div className="flex flex-wrap gap-2">
-                        {project.tags.slice(0, 3).map((tag, tagIndex) => (
+                      <div className="flex flex-wrap gap-2 mb-4">
+                        {project.tags.map((tag, tagIndex) => (
                           <span
                             key={tagIndex}
                             className={`px-3 py-1 rounded-full text-xs border ${theme === 'dark' ? 'bg-primary-500/10 text-primary-400 border-primary-500/20' : 'bg-primary-50 text-primary-700 border-primary-200'}`}
@@ -259,12 +274,41 @@ const Projects: React.FC = () => {
                             {tag}
                           </span>
                         ))}
-                        {project.tags.length > 3 && (
-                          <span className="px-3 py-1 text-gray-500 text-xs">
-                            +{project.tags.length - 3} more
-                          </span>
-                        )}
                       </div>
+                      
+                      {/* Add View Details button for HelpHive */}
+                      {project.id === 2 && (
+                        <div className="flex flex-col sm:flex-row gap-2">
+                          <motion.a
+                            href="/projects/helphive"
+                            className={`inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium transition-colors flex-1 text-center ${
+                              theme === 'dark' 
+                                ? 'bg-blue-500/20 text-blue-400 hover:bg-blue-500/30 border border-blue-500/30' 
+                                : 'bg-blue-50 text-blue-600 hover:bg-blue-100 border border-blue-200'
+                            }`}
+                            whileHover={{ scale: 1.02 }}
+                            whileTap={{ scale: 0.98 }}
+                          >
+                            <span>Case Study</span>
+                            <Icon icon={FaArrowRight} size={14} />
+                          </motion.a>
+                          <motion.a
+                            href={helpHiveData.technical.prototypeUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className={`inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium transition-colors flex-1 text-center ${
+                              theme === 'dark' 
+                                ? 'bg-purple-500/20 text-purple-400 hover:bg-purple-500/30 border border-purple-500/30' 
+                                : 'bg-purple-50 text-purple-600 hover:bg-purple-100 border border-purple-200'
+                            }`}
+                            whileHover={{ scale: 1.02 }}
+                            whileTap={{ scale: 0.98 }}
+                          >
+                            <span>Prototype</span>
+                            <Icon icon={FaArrowRight} size={14} />
+                          </motion.a>
+                        </div>
+                      )}
                     </div>
                   </div>
                 </motion.div>

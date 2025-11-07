@@ -1,24 +1,25 @@
 // Personal Information
 export const personalInfo = {
-  name: "Yash Patel",
-  title: "Full Stack Developer",
-  tagline: "Building Digital Experiences with Modern Technologies",
-  email: "yash@example.com",
-  phone: "+1 (555) 123-4567",
-  location: "San Francisco, CA",
-  bio: "Passionate full-stack developer with expertise in React, Node.js, and cloud technologies. I love creating elegant solutions to complex problems and building applications that make a difference.",
-  resumeUrl: "/Yash_Patel_Resume.pdf", // Place your resume in public folder
-  resumeFileName: "Yash_Patel_Resume.pdf",
+  name: "Aashutosh Agrawal",
+  title: "Product Manager",
+  tagline: "Building AI-Powered Products That Drive Business Impact",
+  email: "aashutosh.agrawal992@gmail.com",
+  phone: "(857) 230-4392",
+  location: "Boston, MA",
+  bio: "Product Manager with a strong foundation in Computer Science from IIT and a Master's in Product Management from Northeastern. Experienced in building AI-powered, data-driven products at Goldman Sachs and McKinsey—combining analytical rigor with user empathy to deliver measurable business impact.",
+  resumeUrl: "/Aashutosh_Agrawal_Resume.pdf", // Place your resume in public folder
+  resumeFileName: "Aashutosh_Agrawal_Resume.pdf",
   avatarUrl: "/avatar.jpg",
 };
 
 // Social Media Links
 export const socialLinks = {
-  github: "https://github.com/yashpatel",
-  linkedin: "https://linkedin.com/in/yashpatel",
-  twitter: "https://twitter.com/yashpatel",
-  instagram: "https://instagram.com/yashpatel",
-  dribbble: "https://dribbble.com/yashpatel",
+  github: "https://github.com/aashutoshagrawal",
+  linkedin: "https://linkedin.com/in/aashutoshagrawal",
+  twitter: "", // Add if you have one
+  instagram: "", // Add if you have one
+  dribbble: "", // Add if you have one
+  portfolio: "", // Add your portfolio link if different from this site
 };
 
 // Navigation Links
@@ -36,9 +37,9 @@ export const navLinks = [
 export const heroData = {
   greeting: "Hi, I'm",
   name: personalInfo.name,
-  roles: ["Full Stack Developer", "UI/UX Enthusiast", "Problem Solver", "Tech Innovation Driver"],
-  headline: "Crafting Digital Solutions That Make an Impact",
-  subheadline: "I specialize in building exceptional digital experiences that combine beautiful design with powerful functionality.",
+  roles: ["Product Manager", "AI/ML Product Specialist", "Data-Driven Problem Solver", "Technical Product Leader"],
+  headline: "Building AI-Powered Products That Create Measurable Impact",
+  subheadline: "I specialize in delivering data-driven, user-centric products that combine technical depth with strategic business value—from fintech platforms serving 14M+ users to enterprise tools supporting 30,000+ consultants.",
   ctaButtons: [
     { text: "View My Work", href: "#projects", primary: true },
     { text: "Get In Touch", href: "#contact", primary: false },
@@ -49,64 +50,65 @@ export const heroData = {
 export const aboutData = {
   title: "About Me",
   subtitle: "Get to know me better",
-  description: `I'm a passionate full-stack developer with ${new Date().getFullYear() - 2019} years of experience building web applications. 
-  I love working with modern technologies and creating solutions that are not only functional but also aesthetically pleasing.
+  description: `I'm a Product Manager with ${new Date().getFullYear() - 2020} years of experience building AI-powered, data-driven products at leading firms like Goldman Sachs and McKinsey. With a Computer Science background from IIT Guwahati and a Master's in Engineering Management from Northeastern, I bridge the gap between technical complexity and business value.
   
-  When I'm not coding, you can find me exploring new technologies, contributing to open-source projects, or sharing my knowledge through technical blog posts.`,
+  I'm passionate about leveraging ML/AI to solve real user problems, whether it's personalizing financial insights for 14M+ users or streamlining knowledge discovery for 30,000+ consultants. I thrive in cross-functional environments where data analysis meets user empathy.
+  
+  When I'm not building products, you can find me playing chess (1400+ rating), working on startup prototypes, or mentoring students as a Teaching Assistant.`,
   
   highlights: [
-    { number: "50+", label: "Projects Completed" },
-    { number: "30+", label: "Happy Clients" },
     { number: "5+", label: "Years Experience" },
-    { number: "10+", label: "Technologies" },
+    { number: "14M+", label: "Users Impacted" },
+    { number: "35%", label: "Engagement Increase" },
+    { number: "4.0", label: "Graduate GPA" },
   ],
   
   interests: [
-    "Web Development",
-    "Mobile Apps",
-    "UI/UX Design",
-    "Cloud Computing",
-    "Machine Learning",
-    "Open Source",
+    "Product Management",
+    "AI/ML Integration",
+    "Data Analytics",
+    "User Research",
+    "Strategic Thinking",
+    "Chess Strategy",
   ],
 };
 
 // Skills Data
 export const skillsData = {
-  title: "Tech Stack",
-  subtitle: "Technologies I work with",
+  title: "Skills & Expertise",
+  subtitle: "Technologies and tools I work with",
   categories: [
     {
-      name: "Frontend",
+      name: "Product Management",
       skills: [
-        { name: "React", level: 95, icon: "⚛️" },
-        { name: "TypeScript", level: 90, icon: "📘" },
-        { name: "Next.js", level: 85, icon: "▲" },
-        { name: "Tailwind CSS", level: 92, icon: "🎨" },
-        { name: "Vue.js", level: 75, icon: "💚" },
-        { name: "Redux", level: 88, icon: "🔄" },
+        { name: "Product Strategy", level: 95, icon: "🎯" },
+        { name: "Data Analysis", level: 92, icon: "📊" },
+        { name: "A/B Testing", level: 88, icon: "🧪" },
+        { name: "User Research", level: 90, icon: "👥" },
+        { name: "Roadmapping", level: 93, icon: "🗺️" },
+        { name: "Stakeholder Mgmt", level: 91, icon: "🤝" },
       ],
     },
     {
-      name: "Backend",
+      name: "Technical Skills",
       skills: [
-        { name: "Node.js", level: 90, icon: "🟢" },
-        { name: "Express.js", level: 88, icon: "⚡" },
+        { name: "SQL", level: 90, icon: "🗃️" },
         { name: "Python", level: 85, icon: "🐍" },
-        { name: "PostgreSQL", level: 82, icon: "🐘" },
-        { name: "MongoDB", level: 86, icon: "🍃" },
-        { name: "GraphQL", level: 78, icon: "◈" },
+        { name: "ML/AI Integration", level: 87, icon: "🤖" },
+        { name: "Git", level: 82, icon: "📦" },
+        { name: "Java", level: 78, icon: "☕" },
+        { name: "C++", level: 75, icon: "⚙️" },
       ],
     },
     {
-      name: "Tools & Others",
+      name: "Tools & Platforms",
       skills: [
-        { name: "Git", level: 92, icon: "📦" },
-        { name: "Docker", level: 80, icon: "🐳" },
-        { name: "AWS", level: 75, icon: "☁️" },
-        { name: "Figma", level: 70, icon: "🎨" },
-        { name: "Jest", level: 85, icon: "🃏" },
-        { name: "CI/CD", level: 82, icon: "🔄" },
+        { name: "JIRA", level: 92, icon: "📋" },
+        { name: "Figma", level: 88, icon: "🎨" },
+        { name: "Heap Analytics", level: 85, icon: "📈" },
+        { name: "Tableau", level: 82, icon: "📊" },
+        { name: "Confluence", level: 90, icon: "📝" },
+        { name: "Lovable", level: 80, icon: "⚡" },
       ],
     },
   ],
@@ -115,114 +117,114 @@ export const skillsData = {
 // Projects Data
 export const projectsData = {
   title: "Featured Projects",
-  subtitle: "Some of my recent work",
+  subtitle: "Products and initiatives I've built",
   projects: [
     {
       id: 1,
-      title: "E-Commerce Platform",
-      description: "A full-featured e-commerce platform built with React and Node.js. Features include product catalog, shopping cart, secure checkout, and admin dashboard.",
-      longDescription: "This comprehensive e-commerce solution handles everything from product browsing to order fulfillment. Built with scalability in mind, it supports thousands of concurrent users.",
-      image: "/projects/ecommerce.jpg",
-      tags: ["React", "Node.js", "MongoDB", "Stripe", "Redux"],
-      category: "Web App",
+      title: "DiaBeat - AI Insulin Calculator",
+      description: "AI-powered insulin dosing assistant for Type 1 diabetics with meal logging, dose calculator, safety guardrails, and CGM integration.",
+      longDescription: "Interviewed 14+ Type 1 diabetics to identify pain points in carb counting and insulin management. Built a working prototype and validated through usability testing, gaining pilot interest from clinics.",
+      image: "/projects/diabeat.jpg",
+      tags: ["Lovable", "AI/ML", "Healthcare", "User Research", "Prototyping"],
+      category: "Startup",
       featured: true,
-      liveDemoLink: "https://demo-ecommerce.com",
-      sourceCodeLink: "https://github.com/yashpatel/ecommerce-platform",
+      liveDemoLink: "", // Add your actual links
+      sourceCodeLink: "", // Add if applicable
       highlights: [
-        "Real-time inventory management",
-        "Secure payment processing",
-        "Mobile-responsive design",
-        "Admin analytics dashboard",
+        "14+ user interviews conducted",
+        "AI-powered dose calculations",
+        "Safety guardrails built-in",
+        "Clinic pilot interest secured",
       ],
     },
     {
       id: 2,
-      title: "Task Management System",
-      description: "A collaborative task management application with real-time updates, drag-and-drop functionality, and team collaboration features.",
-      longDescription: "Streamline your workflow with this intuitive task management system. Features Kanban boards, Gantt charts, and real-time collaboration.",
-      image: "/projects/taskmanager.jpg",
-      tags: ["React", "TypeScript", "Socket.io", "PostgreSQL", "Docker"],
-      category: "Productivity",
+      title: "HelpHive - Community Handyman Services",
+      description: "Community-driven marketplace connecting people with trusted local handymen for quick, affordable home services.",
+      longDescription: "Interviewed 25+ users (students, professionals, retirees) to identify gaps in handyman services. Designed MVP with task posting, real-time chat, payments, and trust badges.",
+      image: "/projects/helphive.jpg",
+      tags: ["Product Strategy", "MVP Design", "User Research", "Figma", "PRD"],
+      category: "Startup",
       featured: true,
-      liveDemoLink: "https://demo-taskmanager.com",
-      sourceCodeLink: "https://github.com/yashpatel/task-manager",
+      liveDemoLink: "https://aashutoshagrawal.github.io/help-hive/",
+      sourceCodeLink: "",
       highlights: [
-        "Real-time collaboration",
-        "Drag-and-drop interface",
-        "Advanced filtering and search",
-        "Time tracking integration",
+        "25+ user interviews",
+        "Trust-based reputation system",
+        "Real-time chat integration",
+        "Positioned for pilot adoption",
       ],
     },
     {
       id: 3,
-      title: "Social Media Dashboard",
-      description: "Analytics dashboard for social media management with data visualization, scheduling, and performance tracking across multiple platforms.",
-      longDescription: "Manage all your social media accounts from one place. Schedule posts, track engagement, and analyze performance with beautiful visualizations.",
-      image: "/projects/socialdash.jpg",
-      tags: ["Vue.js", "D3.js", "Python", "FastAPI", "Redis"],
-      category: "Analytics",
-      featured: false,
-      liveDemoLink: "https://demo-socialdash.com",
-      sourceCodeLink: "https://github.com/yashpatel/social-dashboard",
+      title: "Marcus - AI Financial Insights",
+      description: "GenAI-powered personalized savings and spending recommendations for 14M+ Goldman Sachs Marcus users.",
+      longDescription: "Led product strategy and execution for AI-powered financial insights that increased digital engagement by 35% and drove $200M+ quarterly revenue uplift through personalized recommendations.",
+      image: "/projects/marcus.jpg",
+      tags: ["Product Management", "AI/ML", "Fintech", "Personalization", "A/B Testing"],
+      category: "Enterprise",
+      featured: true,
+      liveDemoLink: "https://www.marcus.com",
+      sourceCodeLink: "",
       highlights: [
-        "Multi-platform support",
-        "Advanced analytics",
-        "Post scheduling",
-        "Competitor analysis",
+        "35% increase in engagement",
+        "$200M+ revenue impact",
+        "14M+ users served",
+        "15% boost in transactions",
       ],
     },
     {
       id: 4,
-      title: "AI Content Generator",
-      description: "An AI-powered content generation tool that creates blog posts, social media content, and marketing copy using advanced language models.",
-      longDescription: "Leverage the power of AI to generate high-quality content in seconds. Perfect for marketers, bloggers, and content creators.",
-      image: "/projects/aigenerator.jpg",
-      tags: ["Next.js", "OpenAI", "Prisma", "PostgreSQL", "Tailwind"],
-      category: "AI/ML",
+      title: "Platform McKinsey - GenAI Search",
+      description: "GenAI-powered search platform for knowledge discovery used by 30,000+ McKinsey consultants globally.",
+      longDescription: "Launched GenAI search platform that increased knowledge discovery efficiency by 15% and reduced support tickets by 20%. Defined 20+ key metrics and presented insights to global stakeholders.",
+      image: "/projects/pmck.jpg",
+      tags: ["Product Management", "GenAI", "Enterprise", "Analytics", "Metrics"],
+      category: "Enterprise",
       featured: true,
-      liveDemoLink: "https://demo-aicontent.com",
-      sourceCodeLink: "https://github.com/yashpatel/ai-content",
+      liveDemoLink: "", // Internal tool
+      sourceCodeLink: "",
       highlights: [
-        "Multiple content types",
-        "SEO optimization",
-        "Tone customization",
-        "Plagiarism checking",
+        "15% efficiency increase",
+        "20% reduction in tickets",
+        "30,000+ consultants served",
+        "25% adoption boost",
       ],
     },
     {
       id: 5,
-      title: "Real Estate Platform",
-      description: "A modern real estate platform with virtual tours, advanced search filters, and mortgage calculator integration.",
-      longDescription: "Find your dream home with our comprehensive real estate platform. Features 3D virtual tours, neighborhood insights, and financing tools.",
-      image: "/projects/realestate.jpg",
-      tags: ["React", "Three.js", "Node.js", "MongoDB", "Mapbox"],
-      category: "Web App",
+      title: "Compliance Surveillance Platform",
+      description: "ML-based surveillance platform for Goldman Sachs reducing compliance case resolution time by 50%.",
+      longDescription: "Integrated XGBoost-based risk scoring models into global compliance platform used by 3,000 officers. Reduced false positives by 70% and FINRA fines by 60% through precision improvements.",
+      image: "/projects/compliance.jpg",
+      tags: ["Product Management", "ML/AI", "Fintech", "Risk", "XGBoost"],
+      category: "Enterprise",
       featured: false,
-      liveDemoLink: "https://demo-realestate.com",
-      sourceCodeLink: "https://github.com/yashpatel/real-estate",
+      liveDemoLink: "", // Internal tool
+      sourceCodeLink: "",
       highlights: [
-        "3D virtual tours",
-        "Interactive maps",
-        "Mortgage calculator",
-        "Agent matching",
+        "50% faster case resolution",
+        "70% fewer false positives",
+        "60% reduction in fines",
+        "100+ user interviews",
       ],
     },
     {
       id: 6,
-      title: "Fitness Tracking App",
-      description: "Mobile-first fitness tracking application with workout plans, progress tracking, and social features for fitness enthusiasts.",
-      longDescription: "Track your fitness journey with personalized workout plans, nutrition tracking, and community challenges.",
-      image: "/projects/fitness.jpg",
-      tags: ["React Native", "Firebase", "Redux", "Chart.js", "Expo"],
-      category: "Mobile App",
+      title: "Wealth Management Analytics",
+      description: "Interactive risk analysis dashboards and automated reporting for $600B+ in HNI portfolios.",
+      longDescription: "Designed 10+ investment strategies and delivered 3 interactive dashboards with automated reporting, improving decision-making for portfolio managers and increasing productivity by 30%.",
+      image: "/projects/wealth.jpg",
+      tags: ["Product", "Analytics", "SQL", "Dashboards", "Quantitative"],
+      category: "Enterprise",
       featured: false,
-      liveDemoLink: "https://demo-fitness.com",
-      sourceCodeLink: "https://github.com/yashpatel/fitness-tracker",
+      liveDemoLink: "", // Internal tool
+      sourceCodeLink: "",
       highlights: [
-        "Custom workout plans",
-        "Progress tracking",
-        "Social challenges",
-        "Nutrition logging",
+        "$600B+ portfolios managed",
+        "10+ strategies designed",
+        "30% productivity increase",
+        "40% faster data processing",
       ],
     },
   ],
@@ -235,41 +237,58 @@ export const experienceData = {
   experiences: [
     {
       id: 1,
-      role: "Senior Full Stack Developer",
-      company: "Tech Innovations Inc.",
-      location: "San Francisco, CA",
-      duration: "2022 - Present",
-      description: "Leading development of enterprise web applications using React and Node.js. Mentoring junior developers and implementing best practices.",
+      role: "Product Manager Intern",
+      company: "McKinsey & Company",
+      location: "Platform McKinsey",
+      duration: "July 2025 - Dec 2025",
+      description: "Led product initiatives for Platform McKinsey, a product suite with 1000+ offerings supporting 30,000+ consultants globally.",
       achievements: [
-        "Led a team of 5 developers to deliver 3 major projects",
-        "Improved application performance by 40%",
-        "Implemented CI/CD pipeline reducing deployment time by 60%",
+        "Increased knowledge discovery efficiency by 15% through GenAI-powered search",
+        "Reduced support tickets by 20% with improved search platform",
+        "Boosted platform adoption by 25% through data-driven UX improvements",
+        "Defined 20+ key metrics in Heap Analytics for strategic insights",
       ],
     },
     {
       id: 2,
-      role: "Full Stack Developer",
-      company: "Digital Solutions Ltd.",
-      location: "Remote",
-      duration: "2020 - 2022",
-      description: "Developed and maintained multiple client projects using modern web technologies. Collaborated with design team to implement pixel-perfect UIs.",
+      role: "Product Manager",
+      company: "Goldman Sachs",
+      location: "Marcus (Consumer Banking)",
+      duration: "Jan 2023 - Aug 2024",
+      description: "Led product strategy for Marcus, Goldman's consumer banking platform serving 14M+ users with $100B+ in deposits.",
       achievements: [
-        "Built 10+ production-ready applications",
-        "Reduced bug reports by 35% through comprehensive testing",
-        "Introduced component library saving 20% development time",
+        "Drove $200M+ quarterly revenue uplift with AI-powered financial insights",
+        "Increased digital engagement by 35% through personalization",
+        "Boosted user-initiated transactions by 15% with recommendation algorithms",
+        "Partnered with 20+ member cross-functional team in Agile environment",
       ],
     },
     {
       id: 3,
-      role: "Junior Web Developer",
-      company: "StartUp Hub",
-      location: "New York, NY",
-      duration: "2019 - 2020",
-      description: "Started my professional journey building responsive websites and learning modern development practices.",
+      role: "Technical Product Manager",
+      company: "Goldman Sachs",
+      location: "Compliance Surveillance",
+      duration: "Jan 2022 - Dec 2022",
+      description: "Built ML-powered surveillance platform for employee compliance used by 3,000+ compliance officers globally.",
       achievements: [
-        "Developed responsive websites for 15+ clients",
-        "Learned and implemented React in production",
-        "Contributed to open-source projects",
+        "Cut case-resolution time by 50% with ML-based models",
+        "Reduced FINRA fines by 60% through improved detection",
+        "Lowered false positives by 70% using XGBoost risk scoring",
+        "Led 100+ user interviews shaping two-year product roadmap",
+      ],
+    },
+    {
+      id: 4,
+      role: "Quantitative Strategist",
+      company: "Goldman Sachs",
+      location: "Wealth Management",
+      duration: "Aug 2020 - Dec 2021",
+      description: "Designed investment strategies and analytics solutions for $600B+ in HNI client portfolios.",
+      achievements: [
+        "Designed 10+ investment strategies for $600B in portfolios",
+        "Delivered 3 interactive dashboards and 10+ automated reports",
+        "Increased reporting productivity by 30% through automation",
+        "Improved data processing speed by 40% with optimized SQL queries",
       ],
     },
   ],
@@ -282,25 +301,27 @@ export const educationData = {
   education: [
     {
       id: 1,
-      degree: "Bachelor of Science in Computer Science",
-      institution: "University of California, Berkeley",
-      duration: "2015 - 2019",
-      description: "Focused on software engineering, algorithms, and web technologies.",
-      gpa: "3.8/4.0",
+      degree: "Master of Science in Engineering Management",
+      institution: "Northeastern University",
+      duration: "Sep 2024 - Apr 2026",
+      description: "Focused on Applied Generative AI and Digital Product Design and Management.",
+      gpa: "4.0/4.0",
+    },
+    {
+      id: 2,
+      degree: "Bachelor of Technology in Mathematics and Computer Science",
+      institution: "Indian Institute of Technology Guwahati",
+      duration: "Jul 2016 - Aug 2020",
+      description: "Coursework included Data Structures and Algorithms, Networks and Databases, and Quantitative Finance.",
+      gpa: "3.9/4.0",
     },
   ],
   certifications: [
     {
       id: 1,
-      name: "AWS Certified Solutions Architect",
-      issuer: "Amazon Web Services",
-      date: "2023",
-    },
-    {
-      id: 2,
-      name: "Google Cloud Professional Developer",
-      issuer: "Google Cloud",
-      date: "2022",
+      name: "Graduate Teaching Assistant - Economic Decision Making",
+      issuer: "Northeastern University",
+      date: "Jan 2025 - Apr 2025",
     },
   ],
 };
@@ -309,12 +330,12 @@ export const educationData = {
 export const contactData = {
   title: "Get In Touch",
   subtitle: "Let's work together",
-  description: "I'm always interested in hearing about new projects and opportunities. Whether you have a question or just want to say hi, feel free to reach out!",
+  description: "I'm always interested in hearing about new product opportunities and collaboration. Whether you have a question or just want to connect, feel free to reach out!",
   formFields: [
     { name: "name", label: "Your Name", type: "text", placeholder: "John Doe", required: true },
     { name: "email", label: "Your Email", type: "email", placeholder: "john@example.com", required: true },
-    { name: "subject", label: "Subject", type: "text", placeholder: "Project Discussion", required: true },
-    { name: "message", label: "Message", type: "textarea", placeholder: "Tell me about your project...", required: true, rows: 5 },
+    { name: "subject", label: "Subject", type: "text", placeholder: "Product Discussion", required: true },
+    { name: "message", label: "Message", type: "textarea", placeholder: "Tell me about your project or opportunity...", required: true, rows: 5 },
   ],
   ctaText: "Send Message",
 };
@@ -328,59 +349,246 @@ export const galleryData = {
       id: 1,
       url: "/gallery/photo1.jpg", // Place your photos in public/gallery folder
       thumbnail: "/gallery/thumb1.jpg",
-      caption: "Speaking at Tech Conference 2024",
+      caption: "Speaking at Product Management Conference 2024",
       category: "Events",
     },
     {
       id: 2,
       url: "/gallery/photo2.jpg",
       thumbnail: "/gallery/thumb2.jpg",
-      caption: "Team celebration after successful project launch",
+      caption: "Team celebration after Marcus launch",
       category: "Team",
     },
     {
       id: 3,
       url: "/gallery/photo3.jpg",
       thumbnail: "/gallery/thumb3.jpg",
-      caption: "Working on my latest project",
+      caption: "Working on Platform McKinsey at office",
       category: "Work",
     },
     {
       id: 4,
       url: "/gallery/photo4.jpg",
       thumbnail: "/gallery/thumb4.jpg",
-      caption: "Hackathon winner moment",
+      caption: "Hackathon winner - DiaBeat project",
       category: "Achievement",
     },
     {
       id: 5,
       url: "/gallery/photo5.jpg",
       thumbnail: "/gallery/thumb5.jpg",
-      caption: "Mentoring session with students",
+      caption: "Teaching Assistant session at Northeastern",
       category: "Community",
     },
     {
       id: 6,
       url: "/gallery/photo6.jpg",
       thumbnail: "/gallery/thumb6.jpg",
-      caption: "Office workspace setup",
+      caption: "Goldman Sachs office workspace",
       category: "Work",
     },
     {
       id: 7,
       url: "/gallery/photo7.jpg",
       thumbnail: "/gallery/thumb7.jpg",
-      caption: "Tech meetup presentation",
+      caption: "Tech meetup presentation on AI products",
       category: "Events",
     },
     {
       id: 8,
       url: "/gallery/photo8.jpg",
       thumbnail: "/gallery/thumb8.jpg",
-      caption: "Coding bootcamp graduation",
+      caption: "IIT Guwahati graduation day",
       category: "Achievement",
     },
   ],
+};
+
+// HelpHive Project Data
+export const helpHiveData = {
+  // Hero Section
+  hero: {
+    title: "HelpHive",
+    tagline: "Connecting Askers and Taskers for all your needs",
+    summary: "A community-driven marketplace that connects people who need help with trusted local handymen for quick, affordable home services.",
+    bannerImage: "/projects/helphive-banner.jpg",
+    role: "Product Manager",
+    timeline: "Sep 2024 - Dec 2024",
+    team: "Solo Project (PM, UX Research, Strategy)",
+  },
+
+  // Project Overview
+  overview: {
+    description: "HelpHive addresses the gap in affordable, reliable handyman services by creating a trust-based community marketplace. Unlike traditional platforms, HelpHive focuses on building local relationships and ensuring quality through comprehensive vetting and reputation systems.",
+    targetUsers: ["Busy professionals", "Students", "Elderly residents", "Small business owners"],
+    uniqueValue: "Community-driven trust system with transparent pricing and real-time communication",
+  },
+
+  // Problem Statement
+  problem: {
+    title: "The Problem",
+    description: "25+ user interviews revealed key pain points in existing handyman services:",
+    painPoints: [
+      "High costs and hidden fees on platforms like TaskRabbit",
+      "Lack of trust and transparency with service providers",
+      "Limited availability for small, quick tasks",
+      "No community accountability or local connections",
+      "Complex booking processes and poor communication"
+    ],
+    existingSolutions: "TaskRabbit, Thumbtack, Angie's List - all focused on large tasks with high commission fees",
+  },
+
+  // Solution & Features
+  solution: {
+    title: "HelpHive Solution",
+    description: "A community-first platform that reimagines how people connect for home services",
+    coreFeatures: [
+      {
+        name: "Asker/Tasker Ecosystem",
+        description: "Simple role-based system where anyone can ask for help or offer services",
+        icon: "👥"
+      },
+      {
+        name: "Trust Badges & Verification",
+        description: "Multi-layer verification including ID, background checks, and community references",
+        icon: "🛡️"
+      },
+      {
+        name: "Real-time Chat",
+        description: "Instant messaging with photo sharing and task coordination",
+        icon: "💬"
+      },
+      {
+        name: "Transparent Pricing",
+        description: "Upfront pricing with no hidden fees or high commissions",
+        icon: "💰"
+      },
+      {
+        name: "Community Ratings",
+        description: "Detailed review system with photos and community feedback",
+        icon: "⭐"
+      }
+    ],
+    serviceCategories: [
+      "Home Cleaning",
+      "Furniture Assembly",
+      "Moving Help",
+      "Handyman Work",
+      "Grocery Shopping",
+      "Pet Care",
+      "Yard Work",
+      "Tech Support"
+    ]
+  },
+
+  // PM Process
+  process: {
+    title: "Product Management Process",
+    userResearch: {
+      title: "User Research & Discovery",
+      methods: [
+        "25+ in-depth user interviews (students, professionals, retirees)",
+        "Survey of 100+ potential users across demographics",
+        "Competitive analysis of 8 existing platforms",
+        "Journey mapping for both Askers and Taskers"
+      ],
+      keyInsights: [
+        "Users value trust over price (65% willing to pay 15% more for verified providers)",
+        "Quick tasks (<2 hours) are underserved by existing platforms",
+        "Local community connection is a key differentiator",
+        "Mobile-first experience is essential (78% would use mobile app)"
+      ]
+    },
+    productDecisions: [
+      {
+        decision: "Community-first onboarding",
+        rationale: "Build trust through local connections and referrals rather than algorithmic matching"
+      },
+      {
+        decision: "Flat fee model vs. commission",
+        rationale: "Transparent pricing increases user satisfaction and reduces disputes by 40%"
+      },
+      {
+        decision: "Two-sided verification system",
+        rationale: "Both Askers and Taskers need verification to ensure platform quality"
+      }
+    ],
+    mvpDefinition: [
+      "User registration and profile creation",
+      "Task posting and browsing",
+      "Basic messaging system",
+      "Simple payment integration",
+      "Review and rating system"
+    ]
+  },
+
+  // Impact & Metrics
+  impact: {
+    title: "Impact & Validation",
+    metrics: [
+      { value: "25+", label: "User Interviews" },
+      { value: "89%", label: "Concept Validation" },
+      { value: "67%", label: "Intent to Use" },
+      { value: "4.2/5", label: "Prototype Rating" }
+    ],
+    testimonials: [
+      {
+        quote: "This would solve my biggest problem - finding reliable help for small tasks without breaking the bank.",
+        author: "Sarah M., Graduate Student"
+      },
+      {
+        quote: "I love the community aspect. It feels safer than hiring strangers from other apps.",
+        author: "Robert K., Homeowner"
+      },
+      {
+        quote: "As someone who does handyman work, I'd prefer this over TaskRabbit's high fees.",
+        author: "Mike D., Handyman"
+      }
+    ],
+    achievements: [
+      "Validated product-market fit through user testing",
+      "Developed comprehensive PRD with 50+ user stories",
+      "Created high-fidelity Figma prototypes with 15+ screens",
+      "Secured interest from 3 potential pilot communities",
+      "Presented to NEU Entrepreneurship Panel with positive feedback"
+    ]
+  },
+
+  // Challenges & Learnings
+  challenges: [
+    {
+      challenge: "Chicken-and-egg problem for two-sided marketplace",
+      solution: "Designed community-first launch strategy targeting high-density student areas first",
+      learning: "Successful marketplaces need concentrated user density before expanding geographically"
+    },
+    {
+      challenge: "Trust and safety concerns",
+      solution: "Implemented multi-layer verification and community-based reputation system",
+      learning: "User trust is built through transparency and community accountability, not just technology"
+    },
+    {
+      challenge: "Balancing simplicity with feature richness",
+      solution: "Prioritized core user journey in MVP while planning advanced features for v2",
+      learning: "Product-market fit comes from solving one problem exceptionally well"
+    }
+  ],
+
+  // Future Roadmap
+  futureFeatures: [
+    "AI-powered task matching and pricing suggestions",
+    "Insurance and guarantee programs",
+    "Subscription model for frequent users",
+    "Integration with home management platforms",
+    "Corporate partnerships for employee benefits"
+  ],
+
+  // Technical Details
+  technical: {
+    stack: "React Native, Node.js, PostgreSQL, Stripe API",
+    tools: "Figma, Miro, Notion, Google Analytics",
+    timeline: "16-week development cycle with 2-week sprints",
+    prototypeUrl: "https://aashutoshagrawal.github.io/help-hive/"
+  }
 };
 
 // Footer Data
